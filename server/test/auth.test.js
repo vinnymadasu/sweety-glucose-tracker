@@ -51,6 +51,7 @@ describe('sign up and log in', () => {
 
   it('protects the API: no cookie, no access', async () => {
     expect((await request(app).get('/api/auth/me')).status).toBe(401);
+    expect((await request(app).get('/api/readings')).status).toBe(401);
   });
 
   it('logs out by clearing the cookie', async () => {

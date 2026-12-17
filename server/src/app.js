@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import { config, ROOT_DIR } from './config.js';
 import { HttpError } from './lib/errors.js';
 import { authRouter } from './auth/routes.js';
+import { readingsRouter } from './readings/routes.js';
 
 const CLIENT_DIST = path.join(ROOT_DIR, 'client', 'dist');
 
@@ -21,6 +22,7 @@ export function createApp() {
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.use('/api/auth', authRouter);
+  app.use('/api/readings', readingsRouter);
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'Not found.')));
 
   // After `npm run build`, the same server also serves the React app (used by docker compose).
